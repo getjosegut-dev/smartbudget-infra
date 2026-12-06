@@ -16,7 +16,7 @@ permissions:
 env:
   PUBLIC_APP_URL: https://smartbudgetia.com
   APP_URL: https://smartbudget-ai-thum.onrender.com
-  DASHBOARD_URL: https://smartbudget-analytics-dashboard.vercel.app
+  DASHBOARD_URL: https://analytics.smartbudgetia.com
   PUBLIC_CI_WORKFLOWS: 'Database Backup,Database Health'
 
 jobs:
@@ -57,9 +57,6 @@ jobs:
           if [ "$code" = "200" ]; then
             echo "status=healthy" >> "$GITHUB_OUTPUT"
             echo "detail=" >> "$GITHUB_OUTPUT"
-          elif [ "$code" = "402" ]; then
-            echo "status=degraded" >> "$GITHUB_OUTPUT"
-            echo "detail=pausado por Vercel (cuota)" >> "$GITHUB_OUTPUT"
           else
             echo "status=down" >> "$GITHUB_OUTPUT"
             echo "detail=no responde" >> "$GITHUB_OUTPUT"
