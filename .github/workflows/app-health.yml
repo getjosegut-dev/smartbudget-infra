@@ -48,7 +48,7 @@ jobs:
         run: |
           notify() {
             [ "$SKIP_NOTIFY" = "true" ] && return 0
-            curl -fsS -X POST "https://smartbudget-ai-eight.vercel.app/api/admin/backup-alert" \
+            curl -fsS -X POST "https://smartbudget-ai-thum.onrender.com/api/admin/backup-alert" \
               -H "Authorization: Bearer ${BACKUP_ALERT_SECRET}" \
               -H "Content-Type: application/json" \
               -d "{\"message\":\"$1\"}" || echo "No se pudo notificar (best-effort)."
@@ -85,7 +85,7 @@ jobs:
           SKIP_NOTIFY: ${{ github.event.inputs.skip_notify }}
         run: |
           if [ "$SKIP_NOTIFY" = "true" ]; then exit 0; fi
-          curl -fsS -X POST "https://smartbudget-ai-eight.vercel.app/api/admin/backup-alert" \
+          curl -fsS -X POST "https://smartbudget-ai-thum.onrender.com/api/admin/backup-alert" \
             -H "Authorization: Bearer ${BACKUP_ALERT_SECRET}" \
             -H "Content-Type: application/json" \
             -d "{\"message\":\"⚠️ El chequeo de salud de la APP no llegó a terminar (estado: ${{ job.status }}; 'cancelled' suele ser el timeout de 30 min). No se sabe si la app está sana y el rollback automático no se evaluó. Revisar: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}"
@@ -104,7 +104,7 @@ jobs:
         env:
           BACKUP_ALERT_SECRET: ${{ secrets.BACKUP_ALERT_SECRET }}
         run: |
-          curl -fsS -X POST "https://smartbudget-ai-eight.vercel.app/api/admin/backup-alert" \
+          curl -fsS -X POST "https://smartbudget-ai-thum.onrender.com/api/admin/backup-alert" \
             -H "Authorization: Bearer ${BACKUP_ALERT_SECRET}" \
             -H "Content-Type: application/json" \
             -d '{"message":"🚨 App (smartbudget-ai) caída de forma sostenida (~25-35 min). Iniciando rollback automático al último deploy sano: https://github.com/'"${{ github.repository }}"'/actions/runs/'"${{ github.run_id }}"'"}'
@@ -127,7 +127,7 @@ jobs:
         run: |
           status="completado"
           if [ "${{ job.status }}" != "success" ]; then status="FALLÓ — revisar a mano en Vercel"; fi
-          curl -fsS -X POST "https://smartbudget-ai-eight.vercel.app/api/admin/backup-alert" \
+          curl -fsS -X POST "https://smartbudget-ai-thum.onrender.com/api/admin/backup-alert" \
             -H "Authorization: Bearer ${BACKUP_ALERT_SECRET}" \
             -H "Content-Type: application/json" \
             -d "{\"message\":\"Rollback automático de la app $status.\"}"

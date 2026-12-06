@@ -26,5 +26,5 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl -fsS -X POST "https://smartbudget-ai-eight.vercel.app/api/cron/finalize-pending-categories" \
+          curl -fsS -X POST "https://smartbudget-ai-thum.onrender.com/api/cron/finalize-pending-categories" \
             -H "Authorization: Bearer ${CRON_SECRET}"

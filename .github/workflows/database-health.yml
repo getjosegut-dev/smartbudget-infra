@@ -97,7 +97,7 @@ jobs:
         env:
           BACKUP_ALERT_SECRET: ${{ secrets.BACKUP_ALERT_SECRET }}
         run: |
-          curl -fsS -X POST "https://smartbudget-ai-eight.vercel.app/api/admin/backup-alert" \
+          curl -fsS -X POST "https://smartbudget-ai-thum.onrender.com/api/admin/backup-alert" \
             -H "Authorization: Bearer ${BACKUP_ALERT_SECRET}" \
             -H "Content-Type: application/json" \
             -d '{"message":"⚠️ La base de datos de producción no respondió en 2 chequeos consecutivos (3 intentos cada uno, 15s de espera). Puede ser un blip de red. Este chequeo depende del planificador de GitHub, que espacia las corridas de forma irregular, así que no se puede afirmar hace cuánto empezó — mirar la corrida para las horas exactas. No se va a tomar ninguna acción automática."}'
@@ -113,7 +113,7 @@ jobs:
         env:
           BACKUP_ALERT_SECRET: ${{ secrets.BACKUP_ALERT_SECRET }}
         run: |
-          curl -fsS -X POST "https://smartbudget-ai-eight.vercel.app/api/admin/backup-alert" \
+          curl -fsS -X POST "https://smartbudget-ai-thum.onrender.com/api/admin/backup-alert" \
             -H "Authorization: Bearer ${BACKUP_ALERT_SECRET}" \
             -H "Content-Type: application/json" \
             -d '{"message":"🚨 La base de datos de producción falló 3 chequeos consecutivos (9 intentos en total). NO se va a restaurar nada automáticamente: un restore borra y reemplaza todos los datos, y si esto resulta ser un falso positivo se perderían horas de gastos reales. OJO con el tiempo: este chequeo depende del planificador de GitHub, que espacia las corridas de forma irregular (medido: 6-8 h entre corridas), así que 3 fallas consecutivas NO significan 45 minutos — pueden ser muchas horas. Mirar las horas reales de las 3 corridas antes de concluir nada. Revisá primero si la base está realmente perdida o si es un problema de red/proveedor. Si hace falta restaurar, seguí el procedimiento manual del runbook de restore con la credencial que ya está en el entorno local. Corrida: https://github.com/'"${{ github.repository }}"'/actions/runs/'"${{ github.run_id }}"'"}'

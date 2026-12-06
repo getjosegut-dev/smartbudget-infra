@@ -15,7 +15,7 @@ permissions:
 
 env:
   PUBLIC_APP_URL: https://smartbudgetia.com
-  APP_URL: https://smartbudget-ai-eight.vercel.app
+  APP_URL: https://smartbudget-ai-thum.onrender.com
   DASHBOARD_URL: https://smartbudget-analytics-dashboard.vercel.app
   PUBLIC_CI_WORKFLOWS: 'Database Backup,Database Health'
 

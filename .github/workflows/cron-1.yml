@@ -22,5 +22,5 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl -fsS --max-time 120 -X POST "https://smartbudget-ai-eight.vercel.app/api/cron/scheduled-job" \
+          curl -fsS --max-time 120 -X POST "https://smartbudget-ai-thum.onrender.com/api/cron/scheduled-job" \
             -H "Authorization: Bearer ${CRON_SECRET}"
