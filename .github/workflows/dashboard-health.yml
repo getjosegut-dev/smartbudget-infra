@@ -53,6 +53,12 @@ jobs:
               -H "Content-Type: application/json" \
               -d "{\"message\":\"$1\"}" || echo "No se pudo notificar (best-effort)."
           }
+          code=$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 10 "$DASHBOARD_URL" || true)
+          if [ "$code" = "402" ]; then
+            echo "Dashboard pausado por Vercel (402): sin aviso ni rollback."
+            echo "action=none" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           check() { curl -fsSL --max-time 10 "$DASHBOARD_URL" > /dev/null; }
 
           if [ "$FORCE" = "true" ]; then

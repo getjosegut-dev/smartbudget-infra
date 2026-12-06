@@ -53,9 +53,13 @@ jobs:
       - name: Chequear Dashboard
         id: dashboard
         run: |
-          if curl -fsSL --max-time 10 "$DASHBOARD_URL" > /dev/null; then
+          code=$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 10 "$DASHBOARD_URL" || true)
+          if [ "$code" = "200" ]; then
             echo "status=healthy" >> "$GITHUB_OUTPUT"
             echo "detail=" >> "$GITHUB_OUTPUT"
+          elif [ "$code" = "402" ]; then
+            echo "status=degraded" >> "$GITHUB_OUTPUT"
+            echo "detail=pausado por Vercel (cuota)" >> "$GITHUB_OUTPUT"
           else
             echo "status=down" >> "$GITHUB_OUTPUT"
             echo "detail=no responde" >> "$GITHUB_OUTPUT"
